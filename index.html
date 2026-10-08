@@ -123,6 +123,45 @@ details{margin-top:8px}summary{color:var(--sub);font-size:14px;cursor:pointer}
 .clearhead .step{color:#3D3535}.clearhead h2{margin:4px 0 0;font-size:20px}
 header h1{font-weight:700;letter-spacing:.02em}
 </style>
+<style id="kintsugi-repair">
+/* 金継ぎの直し（読みにくい文字・極小文字・色のずれ）2026-10-08 みかさんOK */
+/* 金継ぎ 修理デモ（音程チェッカー・2026-10-07）
+   本体は無改変。<head> の最後に貼れば同じ見た目になる。
+   色は元栓（:root）で当てる。ダークモードの値は触らないよう、ライト表示のときだけ効かせる。 */
+
+@media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
+  /* ① 墨色を1段だけ濃い1色にまとめる（オレンジ地の上でも比 4.39 → 4.95 で読める）
+        直書きの #3D3535 も同じ1色へ寄せ、墨が2色に割れないようにする */
+  :root { --ink: #342D2D; --tab: #342D2D; }
+  .btn,
+  .seg button.on,
+  .presets button.on,
+  .notes span.cur,
+  .notes span.done,
+  .stage.cur .n, .stage.cur .t, .stage.cur .s,
+  .stage.zero.cur .z,
+  .clearhead,
+  .clearhead .step { color: var(--ink); }
+
+  /* ② 補足の灰色を、色味はそのままで一段だけ濃く（比 4.43 → 4.76） */
+  :root { --sub: #786D6C; }
+
+  /* ③ 文字として使うオレンジは、塗りのオレンジと分けて濃い1色に（比 2.59 → 4.64）
+        塗り（ボタン・選択中のステージ）のオレンジは元のまま */
+  .stage .n,
+  nav button.on { color: #A0614B; }
+}
+
+/* ④ 補足の文字を 12・14px → 13px の1段に（ボタン以外の小さな文字） */
+header .mode,
+summary,
+.step { font-size: 13px; }
+
+/* ⑤ 小さなボタンの文字を 13px に揃える（メインの「あー」ボタン17pxは主役なので残す） */
+nav button,
+.seg button,
+.btn.ghost { font-size: 13px; }
+</style>
 </head>
 <body>
 <div class="app">
