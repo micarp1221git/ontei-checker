@@ -66,18 +66,8 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- AdMob 本番AppID（2026-09-20 みかさん発行） -->
 	<key>NSMicrophoneUsageDescription</key>
 	<string>声の高さを測るためにマイクを使います。音声は端末の中だけで処理し、外部には送りません。</string>
-	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
-	<key>SKAdNetworkItems</key>
-	<array>
-		<dict>
-			<key>SKAdNetworkIdentifier</key>
-			<string>cstr6suwn9.skadnetwork</string>
-		</dict>
-	</array>
 </dict>
 
 </plist>
